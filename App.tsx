@@ -1,20 +1,24 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import IMCForm from "./components/IMCForm";
+import IMCResult from "./components/IMCResult";
+import { IMCProvider } from "./context/IMCContext";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <IMCProvider>
+      <View style={styles.container}>
+        <IMCForm />
+        <IMCResult />
+      </View>
+    </IMCProvider>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: "center",
+    padding: 20,
   },
 });
